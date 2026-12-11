@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Reboot is an approachable IT support assistant for troubleshooting everyday technology problems.">
+<title>Reboot | IT Support Assistant</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="topbar"><div class="shell nav">
+  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M20 7a6 6 0 0 1-8 5.7L5 19.7 2.3 17l7-7A6 6 0 0 1 17 2l-3.5 3.5 5 5L22 7z"/></svg></div>REBOOT</div>
+  <nav class="navlinks" aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button><button data-page="troubleshoot">Troubleshoot</button><button data-page="request">Submit a Request</button><button data-page="tickets">My Requests</button><button data-page="help">Help Center</button>
+  </nav>
+  <button class="mobile-menu" id="menuBtn">☰ Menu</button>
+</div></header>
+<nav class="mobile-nav" id="mobileNav"><button data-page="home">Home</button><button data-page="troubleshoot">Troubleshoot</button><button data-page="request">Submit a Request</button><button data-page="tickets">My Requests</button><button data-page="help">Help Center</button></nav>
+<main class="shell">
+<section id="home" class="content active">
+  <div class="hero">
+    <div><span class="eyebrow"><span class="dot"></span> Your personal tech support assistant</span><h1>Technology problems.<br><span>Simplified.</span></h1><p class="lead">Find practical solutions to everyday tech issues, or send a support request when you need an extra hand. Get back to what matters.</p><div class="actions"><button class="btn primary" data-page="troubleshoot">Start troubleshooting →</button><button class="btn secondary" data-page="request">Submit a request</button></div></div>
+    <div class="hero-card"><div class="card-top"><span>REBOOT SUPPORT CENTER</span><span class="status-pill">● READY TO HELP</span></div><div class="hero-illustration"><div class="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M16 3h5v5"/></svg></div></div><div class="mini-stat"><div><b id="statTickets">0</b><small>Saved requests</small></div><div><b>5</b><small>Help topics</small></div><div><b>24/7</b><small>Self-help access</small></div></div></div>
+  </div>
+  <div class="section"><div class="section-head"><div><h2>What can we help with?</h2><p>Choose a category to see guided troubleshooting steps.</p></div></div><div class="grid">
+    <button class="tile" data-guide="wifi"><div class="tile-icon">⌁</div><h3>Internet & Wi-Fi</h3><p>Connection drops, slow speeds, and network access.</p></button>
+    <button class="tile" data-guide="computer"><div class="tile-icon">▣</div><h3>Computer issues</h3><p>Slow performance, freezing, and startup problems.</p></button>
+    <button class="tile" data-guide="printer"><div class="tile-icon">▤</div><h3>Printer problems</h3><p>Printing errors, offline devices, and paper jams.</p></button>
+    <button class="tile" data-guide="email"><div class="tile-icon">✉</div><h3>Email & accounts</h3><p>Sign-in trouble, missing messages, and access.</p></button>
+  </div></div>
+</section>
+
+<section id="troubleshoot" class="content">
+  <h1 class="page-title">Troubleshooting guide</h1><p class="sub">Select a topic and follow the steps. Stop if a step seems unsafe or unfamiliar.</p>
+  <div class="grid" style="margin-bottom:18px">
+    <button class="tile" data-guide="wifi"><div class="tile-icon">⌁</div><h3>Internet & Wi-Fi</h3><p>Connection and network problems</p></button>
+    <button class="tile" data-guide="computer"><div class="tile-icon">▣</div><h3>Computer issues</h3><p>Slow or unresponsive devices</p></button>
+    <button class="tile" data-guide="printer"><div class="tile-icon">▤</div><h3>Printer problems</h3><p>Print queue and connectivity</p></button>
+    <button class="tile" data-guide="email"><div class="tile-icon">✉</div><h3>Email & accounts</h3><p>Sign-in and email issues</p></button>
+  </div>
+  <div id="guideResult" class="panel"><div class="empty">Choose a troubleshooting category to view step-by-step guidance.</div></div>
+</section>
+
+<section id="request" class="content">
+  <h1 class="page-title">Submit a support request</h1><p class="sub">Describe the issue and keep a record of the steps already tried.</p>
+  <div class="notice">Prototype notice: requests are saved in this browser on this device. They are not sent to a live IT department.</div>
+  <div class="panel">
+    <form id="requestForm" class="form-grid">
+      <div class="field"><label for="requester">Name or initials</label><input id="requester" maxlength="60" placeholder="e.g., Alex" required></div>
+      <div class="field"><label for="email">Contact email (optional)</label><input id="email" type="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="category">Issue category</label><select id="category" required><option value="">Select a category</option><option>Internet & Wi-Fi</option><option>Computer issues</option><option>Printer problems</option><option>Email & accounts</option><option>Software</option><option>Other</option></select></div>
+      <div class="field"><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>Low</option><option>High</option></select></div>
+      <div class="field full"><label for="title">Short issue title</label><input id="title" maxlength="90" placeholder="e.g., Laptop cannot connect to Wi-Fi" required></div>
+      <div class="field full"><label for="description">Describe the problem</label><textarea id="description" maxlength="1200" placeholder="What happened? When did it start? What steps have already been tried?" required></textarea><span class="hint">Do not include passwords, payment information, or other sensitive personal data.</span></div>
+      <div class="field full"><div class="actions"><button class="btn primary" type="submit">Submit request</button><button class="btn ghost" type="reset">Clear form</button></div><div class="success" id="formSuccess" role="status"></div></div>
+    </form>
+  </div>
+</section>
+
+<section id="tickets" class="content">
+  <h1 class="page-title">My support requests</h1><p class="sub">Review requests saved in this browser. Use the status selector to demonstrate ticket progress.</p>
+  <div class="notice">Demo mode: ticket information is stored locally in this browser and is not shared with technicians or other devices.</div>
+  <div id="ticketList" class="ticket-list"></div>
+</section>
+
+<section id="help" class="content">
+  <h1 class="page-title">Help center</h1><p class="sub">Quick answers to common questions about Reboot and everyday troubleshooting.</p>
+  <input class="search" id="faqSearch" placeholder="Search frequently asked questions…" aria-label="Search FAQs">
+  <div class="panel" id="faqList"></div>
+</section>
+</main>
+<footer class="footer"><div class="shell"><span>© 2026 Reboot IT Support Assistant · Capstone prototype</span><span>Technology problems. Simplified.</span></div></footer>
+<script src="script.js" defer></script>
+</body>
+</html>
