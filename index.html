@@ -113,13 +113,51 @@
   <div class="notice">Prototype notice: requests are saved in this browser on this device. They are not sent to a live IT department.</div>
   <div class="panel">
     <form id="requestForm" class="form-grid">
-      <div class="field"><label for="requester">Name or initials</label><input id="requester" maxlength="60" placeholder="e.g., Alex" required></div>
-      <div class="field"><label for="email">Contact email (optional)</label><input id="email" type="email" placeholder="name@example.com"></div>
-      <div class="field"><label for="category">Issue category</label><select id="category" required><option value="">Select a category</option><option>Internet & Wi-Fi</option><option>Computer issues</option><option>Printer problems</option><option>Email & accounts</option><option>Software</option><option>Other</option></select></div>
-      <div class="field"><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>Low</option><option>High</option></select></div>
-      <div class="field full"><label for="title">Short issue title</label><input id="title" maxlength="90" placeholder="e.g., Laptop cannot connect to Wi-Fi" required></div>
-      <div class="field full"><label for="description">Describe the problem</label><textarea id="description" maxlength="1200" placeholder="What happened? When did it start? What steps have already been tried?" required></textarea><span class="hint">Do not include passwords, payment information, or other sensitive personal data.</span></div>
-      <div class="field full"><div class="actions"><button class="btn primary" type="submit">Submit request</button><button class="btn ghost" type="reset">Clear form</button></div><div class="success" id="formSuccess" role="status"></div></div>
+  <div class="field">
+    <label for="requester">Name or initials</label>
+    <input id="requester" maxlength="60" placeholder="e.g., Alex" required>
+  </div>
+  <div class="field">
+    <label for="email">Contact email (optional)</label>
+    <input id="email" type="email" placeholder="name@example.com">
+  </div>
+  <div class="field">
+    <label for="category">Issue category</label>
+    <select id="category" required>
+      <option value="">Select a category</option>
+      <option>Internet & Wi-Fi</option>
+      <option>Computer issues</option>
+      <option>Printer problems</option>
+      <option>Email & accounts</option>
+      <option>Software</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="priority">Priority</label>
+      <select id="priority">
+        <option>Normal</option>
+        <option>Low</option>
+        <option>High</option>
+      </select>
+  </div>
+  <div class="field full">
+    <label for="title">Short issue title</label>
+      <input id="title" maxlength="90" placeholder="e.g., Laptop cannot connect to Wi-Fi" required>
+  </div>
+  <div class="field full">
+    <label for="description">Describe the problem</label>
+      <textarea id="description" maxlength="1200" placeholder="What happened? When did it start? What steps have already been tried?" required></textarea>
+    <span class="hint">Do not include passwords, payment information, or other sensitive personal data.</span>
+  </div>
+  <div class="field full">
+  <div class="actions">
+    <button class="btn primary" type="submit">Submit request</button>
+    <button class="btn ghost" type="reset">Clear form</button>
+  </div>
+  <div class="success" id="formSuccess" role="status">
+  </div>
+  </div>
     </form>
   </div>
 </section>
