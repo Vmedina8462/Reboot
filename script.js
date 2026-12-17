@@ -29,3 +29,4 @@ function deleteTicket(id){if(confirm("Delete this locally saved request?")){tick
 function renderFaq(filter=""){const el=document.getElementById("faqList");const list=faqs.filter(x=>x.join(" ").toLowerCase().includes(filter.toLowerCase()));el.innerHTML=list.length?list.map((x,i)=>`<div class="faq-item"><button class="faq-q" aria-expanded="false">${escapeHtml(x[0])}<span>＋</span></button><div class="faq-a">${escapeHtml(x[1])}</div></div>`).join(""):'<div class="empty">No matching questions. Try another search.</div>';el.querySelectorAll(".faq-q").forEach(b=>b.addEventListener("click",()=>{const item=b.parentElement;item.classList.toggle("open");b.setAttribute("aria-expanded",item.classList.contains("open"));b.querySelector("span").textContent=item.classList.contains("open")?"−":"＋"}))}
 document.getElementById("faqSearch").addEventListener("input",e=>renderFaq(e.target.value));
 renderFaq();updateStats();
+
